@@ -1,0 +1,259 @@
+<!doctype html>
+<html>
+  <head>
+    <title>CV - Pipit Amanda</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        background-color: #f4f6f8;
+        color: #444;
+      }
+
+      .top-title {
+        text-align: center;
+        font-size: 38px;
+        letter-spacing: 2px;
+        margin: 30px 0 10px 0;
+        color: #3f4f5a;
+        font-weight: 600;
+      }
+
+      header {
+        background-color: #7c9ca8;
+        color: white;
+        text-align: center;
+        padding: 28px;
+      }
+
+      nav {
+        background-color: #d9e2ec;
+        text-align: center;
+        padding: 10px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #3f4f5a;
+        font-weight: 600;
+        margin: 10px;
+        padding: 6px 15px;
+        border-radius: 20px;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        background-color: #7c9ca8;
+        color: white;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        gap: 25px;
+      }
+
+      .section-box {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .photo-frame {
+        text-align: center;
+      }
+
+      img {
+        width: 160px;
+        border-radius: 50%;
+        border: 6px solid #d9e2ec;
+      }
+
+      h2 {
+        color: #526d82;
+        border-bottom: 2px solid #d9e2ec;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+      }
+
+      ul li {
+        margin-bottom: 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid #e3e6e8;
+      }
+
+      th {
+        background-color: #d9e2ec;
+        color: #3f4f5a;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: center;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      input[type="text"],
+      input[type="email"] {
+        width: 98%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        margin-top: 5px;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus {
+        outline: none;
+        border: 1px solid #7c9ca8;
+      }
+
+      .btn {
+        background-color: #7c9ca8;
+        color: white;
+        padding: 8px 18px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        background-color: #5e7d8a;
+      }
+
+      footer {
+        background-color: #3f4f5a;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="top-title">Curriculum Vitae</div>
+
+    <header>
+      <h1>Pipit Amanda</h1>
+      <p>Mahasiswa | Web Developer Pemula | Kreatif & Inovatif</p>
+    </header>
+
+    <nav>
+      <a href="#profil">Profil</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#kemampuan">Kemampuan</a>
+      <a href="#pesan">Kirim Pesan</a>
+    </nav>
+
+    <div class="container">
+      <!-- FOTO -->
+      <div class="section-box">
+        <div class="photo-frame">
+          <img src="foto_pipit.jpeg" />
+        </div>
+      </div>
+
+      <!-- PROFIL -->
+      <div class="section-box" id="profil">
+        <h2>Profil</h2>
+        <p>
+          Halo, nama saya <b>Pipit Amanda</b>. Saya merupakan mahasiswa aktif Program Studi D4 Teknologi Survei dan Pemetaan Dasar yang saat ini sedang menempuh studi di semester 4.<br />
+          Saya memiliki minat pada bidang survei, pemetaan, dan teknologi geospasial serta senang mempelajari hal baru. Saat ini yang sedang belajar membuat website menggunakan <i>HTML dan CSS</i>.
+        </p>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="section-box" id="kontak">
+        <h2>Kontak</h2>
+        <p>📞 <strong>Telepon:</strong> 088965432145</p>
+        <p>📧 <strong>Email:</strong> pipitamanda.pa717@gmail.com</p>
+        <p>🏠 <strong>Alamat:</strong> Daerah Istimewa Yogyakarta, Indonesia</p>
+      </div>
+
+      <!-- PENDIDIKAN -->
+      <div class="section-box" id="pendidikan">
+        <h2>Riwayat Pendidikan</h2>
+        <table>
+          <tr>
+            <th>Tahun</th>
+            <th>Sekolah</th>
+            <th>Jurusan</th>
+          </tr>
+          <tr>
+            <td>2020 - 2023</td>
+            <td>SMAN 1 Jogorogo</td>
+            <td>MIPA</td>
+          </tr>
+          <tr>
+            <td>2024 - Sekarang</td>
+            <td>Universitas Gadjah Mada</td>
+            <td>D4 Teknologi Survei dan Pemetaan Dasar</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- PENGALAMAN -->
+      <div class="section-box" id="pengalaman">
+        <h2>Pengalaman</h2>
+        <ul>
+          <li>Bendahara Umum Rohis SMAN 1 Jogorogo (2021 - 2022)</li>
+          <li>Divisi Konsumsi Kemah dan Tafakur Alam (2021 - 2022)</li>
+          <li>OSN Biologi</li>
+          <li>Staff Adsosmas KMTSP (2024 - Sekarang)</li>
+          <li>Magang di BPN Sleman (2026)</li>
+        </ul>
+      </div>
+
+      <!-- KEMAMPUAN -->
+      <div class="section-box" id="kemampuan">
+        <h2>Kemampuan</h2>
+        <ul>
+          <li>Skill dasar survei dan pemetaan serta pengolahan data spasial</li>
+          <li>Mahir menggunakan Microsoft Office</li>
+          <li>Komunikasi dan adaptasi yang baik</li>
+          <li>Mampu bekerja sama dalam tim</li>
+          <li>Manajemen waktu yang baik</li>
+        </ul>
+      </div>
+
+      <!-- KIRIM PESAN -->
+      <div class="section-box" id="pesan">
+        <h2>Kirim Pesan</h2>
+        <form>
+          Nama:<br />
+          <input type="text" name="nama" /><br /><br />
+
+          Email:<br />
+          <input type="email" name="email" /><br /><br />
+
+          Pesan:<br />
+          <input type="text" name="pesan" /><br /><br />
+
+          <input type="submit" value="Kirim" class="btn" />
+        </form>
+      </div>
+    </div>
+
+    <footer>Copyright | © 2026 Pipit Amanda</footer>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta Kepadatan Penduduk Ngawi - WebGIS Interaktif</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-fluid">
+        <i class="fas fa-map-marked-alt me-2 fa-lg"></i>
+        <span class="navbar-brand mb-0 h1 fw-bold">WebGIS Ngawi</span>
+        <div class="ms-auto">
+          <span class="text-white-50 small"> <i class="fas fa-chart-line me-1"></i>Peta Kepadatan Penduduk Kabupaten Ngawi </span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center text-white py-4">
+      <div class="container">
+        <h1 class="display-6 fw-bold"><i class="fas fa-users me-2"></i>Peta Kepadatan Penduduk</h1>
+        <p class="lead mb-0">Kabupaten Ngawi | Data Tahun 2024</p>
+        <p class="small mt-2">
+          <i class="fas fa-chart-simple me-1"></i>
+          Klasifikasi: Rendah (193-348) | Sedang (348-706) | Tinggi (706-1216) jiwa/km²
+        </p>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="my-5 text-white" style="background: linear-gradient(135deg, #2a5298, #1e3c72); padding: 40px 0">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Image -->
+          <div class="col-md-6 text-center">
+            <img src="assets/icons/ngawi_foto.jpg" alt="Tugu Ngawi" class="img-fluid rounded shadow" style="max-width: 100%" />
+          </div>
+
+          <!-- Desciption -->
+          <div class="col-md-6 d-flex flex-column justify-content-center">
+            <p style="font-size: 15px">
+              Kabupaten Ngawi merupakan salah satu wilayah administratif di Provinsi Jawa Timur yang terdiri atas 19 kecamatan dengan karakteristik kependudukan yang beragam. Perbedaan jumlah penduduk, luas wilayah, serta tingkat
+              perkembangan antar kecamatan menyebabkan variasi kepadatan penduduk yang cukup signifikan di setiap wilayah. Kondisi ini menjadi indikator penting dalam memahami pola persebaran penduduk serta tingkat tekanan terhadap ruang di
+              masing-masing kecamatan.
+            </p>
+
+            <p style="font-size: 15px">
+              Penyajian data dalam bentuk peta digital ini diharapkan dapat mendukung proses perencanaan pembangunan daerah, pemerataan fasilitas umum, serta pengambilan kebijakan berbasis data. Selain itu, WebGIS ini juga dapat menjadi
+              sarana informasi yang efektif bagi masyarakat dan pemangku kepentingan dalam memahami kondisi kependudukan di Kabupaten Ngawi secara menyeluruh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+      <div class="row g-4">
+        <!-- Sidebar Informasi -->
+        <div class="col-lg-4 col-md-4">
+          <div class="info-card card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informasi Peta</h5>
+            </div>
+            <div class="card-body">
+              <div class="mb-2">
+                <h6 class="text-muted mb-2"><i class="fas fa-chart-pie me-1"></i>Klasifikasi Kepadatan Penduduk</h6>
+                <div id="legend" class="legend-custom"></div>
+              </div>
+              <hr class="my-2" />
+              <div class="mb-3">
+                <h6 class="text-muted mb-2"><i class="fas fa-chart-line me-1"></i>Statistik Kabupaten Ngawi</h6>
+                <div id="stats-info">
+                  <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span><i class="fas fa-city me-1"></i>Total Kecamatan:</span>
+                    <strong id="total-districts">-</strong>
+                  </div>
+                  <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span><i class="fas fa-users me-1"></i>Total Penduduk:</span>
+                    <strong id="total-population">-</strong>
+                  </div>
+                  <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span><i class="fas fa-chart-bar me-1"></i>Kepadatan Rata-rata:</span>
+                    <strong id="avg-density">-</strong>
+                  </div>
+                  <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span><i class="fas fa-tachometer-alt me-1"></i>Kepadatan Tertinggi:</span>
+                    <strong id="max-density">-</strong>
+                  </div>
+                </div>
+              </div>
+              <hr class="my-2" />
+              <div class="alert alert-info small mb-0">
+                <i class="fas fa-hand-pointer me-1"></i>
+                <strong>Tips:</strong> Klik pada wilayah kecamatan untuk melihat detail lengkap penduduk!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peta -->
+        <div class="col-lg-8 col-md-8">
+          <div class="map-card card shadow-sm border-0">
+            <div class="card-body p-0">
+              <div id="map"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-3 bg-dark text-white-50 text-center">
+      <div class="container">
+        <small>
+          <i class="fas fa-user me-1"></i> Pipit Amanda | NIM: 24/543019/SV/25138 | <i class="fas fa-university me-1"></i> Universitas Gadjah Mada |
+
+          <a href="data/M2_CV_PIPIT AMANDA.html" target="_blank" class="text-white text-decoration-underline"> <i class="fas fa-map me-1"></i> Project WebGIS </a>
+        </small>
+      </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="data/ngawi.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
